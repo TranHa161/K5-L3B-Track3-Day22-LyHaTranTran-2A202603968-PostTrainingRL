@@ -9,6 +9,7 @@ Chạy: python submission/stretch/patched_weak_verifier.py
 """
 
 import re
+import sys
 
 _FINAL = re.compile(r"Đáp số: (0|-?[1-9][0-9]*)", re.ASCII)
 
@@ -26,6 +27,8 @@ def patched_verifier(text: str, answer: str) -> float:
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     exploits = [("Đáp số: 1e12", "12"), ("Đáp số: 1.110", "110"), ("Mã phiếu: 12", "12")]
     valid = [
         ("Đáp số: 12", "12"),
