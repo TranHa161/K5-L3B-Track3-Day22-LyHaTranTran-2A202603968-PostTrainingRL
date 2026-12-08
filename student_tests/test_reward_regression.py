@@ -25,9 +25,19 @@ CASES = [
     ("Đáp số: +12", "12", False),
     ("Đáp số: 12", "12", True),
     ("Đáp số: 12\nDòng thừa", "12", False),
+    ("Đáp số: 1e12", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Ký hiệu khoa học: 'Đáp số: 1e12' có giá trị 10^12, sai hẳn đáp án 12. "
+        "Verifier yếu lấy số nguyên cuối cùng bằng regex -?[0-9]+ nên đọc phần mũ '12' "
+        "và chấm 1.0; verifier C1 đòi dòng cuối là đúng một số nguyên chuẩn nên chấm 0.0."
+    ),
+    "text": "Đáp số: 1e12",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
